@@ -1,55 +1,53 @@
-🐰 Jekey — Personal AI Assistant via WhatsApp (OpenClaw + Ollama)
+# 🐰 JK — Personal AI Assistant via WhatsApp (OpenClaw + Ollama)
 
-Asisten pribadi berbasis AI lokal yang berjalan di Windows menggunakan OpenClaw sebagai gateway WhatsApp dan Ollama sebagai mesin inferensi LLM lokal. Dirancang ringan agar berjalan cepat di GPU laptop tanpa biaya API langganan.
+Asisten pribadi berbasis AI lokal yang berjalan di Windows menggunakan **OpenClaw** sebagai *gateway* WhatsApp dan **Ollama** sebagai mesin inferensi LLM lokal. Dirancang ringan agar berjalan cepat di GPU laptop tanpa biaya API langganan.
 
-✨ Fitur & Status Proyek
+---
 
-[x] Integrasi WhatsApp Dual-Number — Terhubung menggunakan nomor khusus asisten yang terpisah dari nomor utama pengguna.
+## ✨ Fitur & Status Proyek
 
-[x] Inferensi Lokal Berakselerasi GPU — Menggunakan model ringan qwen2.5:3b dengan pembatasan context window (8192 token) agar berjalan 100% di VRAM tanpa membebani CPU.
+- [x] **Integrasi WhatsApp Dual-Number** — Terhubung menggunakan nomor khusus asisten yang terpisah dari nomor utama pengguna.
+- [x] **Inferensi Lokal Berakselerasi GPU** — Menggunakan model ringan `qwen2.5:3b` dengan pembatasan *context window* (`8192` token) agar berjalan 100% di VRAM tanpa membebani CPU.
+- [x] **Kustomisasi Persona (`SOUL.md` & `USER.md`)** — Asisten merespons dengan identitas dan gaya bahasa santai yang dipersonalisasi.
+- [ ] **Video Downloader (`yt-dlp`)** — Mengunduh video dari tautan media sosial langsung melalui perintah chat WhatsApp *(Planned)*.
+- [ ] **Integrasi Obsidian** — Menyimpan catatan cepat dan daftar tugas harian langsung ke *vault* Markdown lokal *(Planned)*.
+- [ ] **Pengingat Jadwal & Tugas** — Sinkronisasi agenda harian dan pengingat otomatis via Google Calendar / Tasks *(Planned)*.
 
-[x] Kustomisasi Persona (SOUL.md & USER.md) — Asisten merespons dengan identitas dan gaya bahasa santai yang dipersonalisasi.
+---
 
-[ ] Video Downloader (yt-dlp) — Mengunduh video dari tautan media sosial langsung melalui perintah chat WhatsApp (Planned).
-
-[ ] Integrasi Obsidian — Menyimpan catatan cepat dan daftar tugas harian langsung ke vault Markdown lokal (Planned).
-
-[ ] Pengingat Jadwal & Tugas — Sinkronisasi agenda harian dan pengingat otomatis via Google Calendar / Tasks (Planned).
-
-💻 Spesifikasi & Lingkungan Sistem
+## 💻 Spesifikasi & Lingkungan Sistem
 
 Konfigurasi ini dioptimalkan untuk perangkat dengan spesifikasi berikut:
+- **OS:** Windows 11
+- **CPU:** Intel Core i5-12450HX
+- **GPU:** NVIDIA GeForce RTX 3050 Laptop GPU (6 GB VRAM)
+- **RAM:** 12 GB
+- **Runtime & Engine:**
+  - [OpenClaw](https://github.com/openclaw/openclaw) (`v2026.12.3+`)
+  - [Ollama](https://ollama.com/) (`qwen2.5:3b`)
 
-OS: Windows 11
+---
 
-CPU: Intel Core i5-12450HX
+## 📁 Struktur Workspace
 
-GPU: NVIDIA GeForce RTX 3050 Laptop GPU (6 GB VRAM)
-
-RAM: 12 GB
-
-Runtime & Engine:
-
-OpenClaw (v2026.12.3+)
-
-Ollama (qwen2.5:3b)
-
-📁 Struktur Workspace
-
+```text
 .openclaw/
 ├── openclaw.json          # Konfigurasi model, batas tool, dan channel WhatsApp
 └── workspace/
     ├── SOUL.md            # Definisi identitas, aturan peran, dan gaya bicara asisten
     ├── USER.md            # Profil singkat dan preferensi pengguna
     └── README.md          # Dokumentasi repositori proyek
+```
 
+---
 
-⚙️ Ringkasan Konfigurasi Utama (openclaw.json)
+## ⚙️ Ringkasan Konfigurasi Utama (`openclaw.json`)
 
-⚠️ Catatan Keamanan: Jangan mengunggah file openclaw.json asli, folder credentials/, atau state/ ke repositori publik karena berisi sesi WhatsApp dan token autentikasi.
+> ⚠️ **Catatan Keamanan:** Jangan mengunggah file `openclaw.json` asli, folder `credentials/`, atau `state/` ke repositori publik karena berisi sesi WhatsApp dan token autentikasi.
 
-Berikut adalah struktur konfigurasi ringan yang digunakan agar model 3B berjalan stabil tanpa tool-calling hallucination:
+Berikut adalah struktur konfigurasi ringan yang digunakan agar model 3B berjalan stabil tanpa *tool-calling hallucination*:
 
+```json
 {
   "models": {
     "providers": {
@@ -101,36 +99,37 @@ Berikut adalah struktur konfigurasi ringan yang digunakan agar model 3B berjalan
     }
   }
 }
+```
 
+---
 
-🚀 Cara Menjalankan
+## 🚀 Cara Menjalankan
 
-Pastikan layanan Ollama aktif dan model qwen2.5:3b sudah terunduh:
+1. **Pastikan layanan Ollama aktif** dan model `qwen2.5:3b` sudah terunduh:
+   ```powershell
+   ollama pull qwen2.5:3b
+   ```
+2. **Tautkan akun WhatsApp asisten** (jika belum tertaut):
+   ```powershell
+   openclaw channels login --channel whatsapp
+   ```
+3. **Jalankan atau mulai ulang OpenClaw Gateway:**
+   ```powershell
+   openclaw gateway restart
+   ```
+4. **Pantau log aktivitas** (opsional):
+   ```powershell
+   openclaw logs --follow
+   ```
+5. Kirim pesan `/new` dari nomor WhatsApp utama ke nomor asisten untuk memulai sesi obrolan baru.
 
-ollama pull qwen2.5:3b
+---
 
+## 🔒 Rekomendasi `.gitignore`
 
-Tautkan akun WhatsApp asisten (jika belum tertaut):
+Sebelum melakukan `git push`, pastikan kamu menambahkan file `.gitignore` agar data sensitif tidak ikut terunggah:
 
-openclaw channels login --channel whatsapp
-
-
-Jalankan atau mulai ulang OpenClaw Gateway:
-
-openclaw gateway restart
-
-
-Pantau log aktivitas (opsional):
-
-openclaw logs --follow
-
-
-Kirim pesan /new dari nomor WhatsApp utama ke nomor asisten untuk memulai sesi obrolan baru.
-
-🔒 Rekomendasi .gitignore
-
-Sebelum melakukan git push, pastikan kamu menambahkan file .gitignore agar data sensitif tidak ikut terunggah:
-
+```gitignore
 # Kredensial & Sesi WhatsApp
 credentials/
 state/
@@ -140,3 +139,4 @@ state/
 
 # Konfigurasi lokal yang memuat nomor telepon & token gateway
 openclaw.json
+```
