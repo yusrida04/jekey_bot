@@ -1,0 +1,26 @@
+# Rahasia (JANGAN PERNAH di-submit)
+config.env
+*.env
+.env
+
+# Hasil unduhan
+downloads/
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.part
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Lain-lain
+*.log
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

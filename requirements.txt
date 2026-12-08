@@ -1,0 +1,7 @@
+python-telegram-bot[job-queue]
+yt-dlp
+icalendar
+recurring-ical-events
+requests
+python-dotenv
+tzdata
